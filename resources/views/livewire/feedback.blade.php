@@ -51,7 +51,7 @@
             @endforeach
 
             <x-ig::submit>
-                <x-ig::admin-button-text>{{ $submit }}</x-ig::admin-button-text>
+                {{ $this->submitLabel() }}
             </x-ig::submit>
         </x-ig::form>
     </x-ig::modal>

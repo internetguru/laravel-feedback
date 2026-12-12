@@ -10,6 +10,7 @@ return [
     'email.no_subject' => 'Intet emne',
     'email.sent_from' => 'Sendt fra',
     'modal.success' => 'Tak, din besked er blevet sendt.',
+    'submit-admin' => 'Send til administratorer',
     'modal.title' => 'Feedbackformular',
 
 ];

@@ -10,6 +10,7 @@ return [
     'email.no_subject' => 'No subject',
     'email.sent_from' => 'Sent from',
     'modal.success' => 'Thank you, your message has been sent.',
+    'submit-admin' => 'Submit to admins',
     'modal.title' => 'Feedback Form',
 
 ];

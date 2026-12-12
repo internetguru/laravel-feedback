@@ -10,6 +10,7 @@ return [
     'email.no_subject' => 'Bez předmětu',
     'email.sent_from' => 'Odesláno z',
     'modal.success' => 'Děkujeme, vaše zpráva byla odeslána.',
+    'submit-admin' => 'Odeslat administrátorům',
     'modal.title' => 'Formulář zpětné vazby',
 
 ];
