@@ -9,6 +9,7 @@ return [
     'email.no_message' => 'Ingen besked',
     'email.no_subject' => 'Intet emne',
     'email.sent_from' => 'Sendt fra',
+    'submit-admin' => 'Send til administratorer',
     'modal.success' => 'Tak, din besked er blevet sendt.',
     'modal.title' => 'Feedbackformular',
 
