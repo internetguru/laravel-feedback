@@ -3,6 +3,7 @@
 namespace InternetGuru\LaravelFeedback;
 
 use Illuminate\Support\ServiceProvider;
+use InternetGuru\LaravelFeedback\Livewire\Feedback;
 use Livewire\Livewire;
 
 class FeedbackServiceProvider extends ServiceProvider
@@ -15,7 +16,14 @@ class FeedbackServiceProvider extends ServiceProvider
         $publishedConfig = config('ig-feedback', []);
         $defaultConfig = require __DIR__.'/../config/ig-feedback.php';
 
-        config(['ig-feedback' => array_replace_recursive($defaultConfig, $publishedConfig)]);
+        $config = array_replace_recursive($defaultConfig, $publishedConfig);
+        // A list merged by position would let the application's entries overwrite the package's
+        $config['exclude_attributes'] = array_values(array_unique([
+            ...$defaultConfig['exclude_attributes'],
+            ...$publishedConfig['exclude_attributes'] ?? [],
+        ]));
+
+        config(['ig-feedback' => $config]);
     }
 
     public function boot(): void
@@ -27,7 +35,7 @@ class FeedbackServiceProvider extends ServiceProvider
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'ig-feedback');
 
         // Register Livewire component
-        Livewire::component('ig-feedback', \InternetGuru\LaravelFeedback\Livewire\Feedback::class);
+        Livewire::component('ig-feedback', Feedback::class);
 
         // Publish assets
         $this->publishes([

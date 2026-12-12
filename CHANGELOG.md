@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- A field's internal `attribute`, `fallback` and `key` no longer show up as HTML attributes of its input, where a label with a link broke the markup.
+- An application's `exclude_attributes` adds to the package's list instead of replacing its entries by position.
+
 ## [8.8.0] - 2026-12-01
 
 _Stable release based on [8.8.0-rc.1]._

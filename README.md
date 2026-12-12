@@ -304,6 +304,16 @@ Then use it like any other field:
     ['name' => 'application'],
 ]"
 ```
+
+**Attributes kept off the input**\
+Every key of a field's configuration that is not listed in `exclude_attributes` is rendered as an HTML attribute of its input. An application's list adds to the package's, so list only your own keys, such as one a custom `input_view` reads:
+
+```php
+// config/ig-feedback.php
+return [
+    'exclude_attributes' => ['value_suffix'],
+];
+```
 ## License & Commercial Terms
 
 ### License
