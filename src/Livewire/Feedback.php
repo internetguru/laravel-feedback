@@ -600,7 +600,7 @@ class Feedback extends Component
         $this->closeModal();
     }
 
-    public function submitLabel(): string
+    protected function submitLabel(): string
     {
         $user = auth()->user();
 
@@ -612,7 +612,7 @@ class Feedback extends Component
     /** @return View */
     public function render()
     {
-        return view('ig-feedback::livewire.feedback');
+        return view('ig-feedback::livewire.feedback', ['submitLabel' => $this->submitLabel()]);
     }
 
     /**

@@ -8,10 +8,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
-- The form's submit button reads "Submit to admins" for an admin from laravel-feedback's own `ig-feedback::layouts.submit-admin` text, without laravel-common's `x-ig::admin-button-text`, and only when the user model has `isAdmin()`.
+- The "Submit to admins" text of the submit button comes from `ig-feedback::layouts.submit-admin`; move an override of `ig-common::layouts.submit-admin` to `lang/vendor/ig-feedback`.
 
 ### Fixed
 
+- The form renders for a signed-in user whose model has no `isAdmin()`, such as in an application without laravel-user.
 - A field's internal `attribute`, `fallback` and `key` no longer show up as HTML attributes of its input, where a label with a link broke the markup.
 - An application's `exclude_attributes` adds to the package's list instead of replacing its entries by position.
 

@@ -172,7 +172,7 @@ If optional attributes are omitted, the default values are:
   Descriptive text displayed below the title to provide context for the form.
 
 - `submit` (optional)\
-  Text for the submit button.
+  Text for the submit button. A signed-in user whose model has `isAdmin()` returning true sees "Submit to admins" (`ig-feedback::layouts.submit-admin`) instead.
 
 - `success` (optional)\
   Custom success message displayed after successful form submission. If omitted, the default translation is used.

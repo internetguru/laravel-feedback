@@ -51,7 +51,7 @@
             @endforeach
 
             <x-ig::submit>
-                {{ $this->submitLabel() }}
+                {{ $submitLabel }}
             </x-ig::submit>
         </x-ig::form>
     </x-ig::modal>

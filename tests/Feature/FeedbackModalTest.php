@@ -106,22 +106,30 @@ class FeedbackModalTest extends TestCase
 
     public function test_the_submit_button_reads_submit_to_admins_only_for_an_admin()
     {
-        Livewire::test(Feedback::class, self::PARAMS)
-            ->assertSee(__('ig-feedback::fields.submit'))
-            ->assertDontSee(__('ig-feedback::layouts.submit-admin'));
+        $params = self::PARAMS + ['submit' => 'Ask us'];
+        $label = fn () => Livewire::test(Feedback::class, $params)->viewData('submitLabel');
+
+        $this->assertSame('Ask us', $label());
 
         $this->actingAs(new GenericUser(['id' => 1]));
-        Livewire::test(Feedback::class, self::PARAMS)
-            ->assertDontSee(__('ig-feedback::layouts.submit-admin'));
+        $this->assertSame('Ask us', $label());
 
-        $this->actingAs(new class(['id' => 2]) extends GenericUser
+        $this->actingAs($this->userWithAdminFlag(false));
+        $this->assertSame('Ask us', $label());
+
+        $this->actingAs($this->userWithAdminFlag(true));
+        $this->assertSame(__('ig-feedback::layouts.submit-admin'), $label());
+        Livewire::test(Feedback::class, $params)->assertSee(__('ig-feedback::layouts.submit-admin'));
+    }
+
+    private function userWithAdminFlag(bool $isAdmin): GenericUser
+    {
+        return new class(['id' => 2, 'admin' => $isAdmin]) extends GenericUser
         {
             public function isAdmin(): bool
             {
-                return true;
+                return $this->attributes['admin'];
             }
-        });
-        Livewire::test(Feedback::class, self::PARAMS)
-            ->assertSee(__('ig-feedback::layouts.submit-admin'));
+        };
     }
 }
