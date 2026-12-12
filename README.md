@@ -172,7 +172,7 @@ If optional attributes are omitted, the default values are:
   Descriptive text displayed below the title to provide context for the form.
 
 - `submit` (optional)\
-  Text for the submit button.
+  Text for the submit button. A signed-in user whose model has `isAdmin()` returning true sees "Submit to admins" (`ig-feedback::layouts.submit-admin`) instead.
 
 - `success` (optional)\
   Custom success message displayed after successful form submission. If omitted, the default translation is used.
@@ -304,6 +304,17 @@ Then use it like any other field:
     ['name' => 'application'],
 ]"
 ```
+
+**Attributes kept off the input**\
+Every key of a field's configuration that is not listed in `exclude_attributes` is rendered as an HTML attribute of its input. An application's list adds to the package's, so list only your own keys, such as one a custom `input_view` reads:
+
+```php
+// config/ig-feedback.php
+return [
+    'exclude_attributes' => ['value_suffix'],
+];
+```
+
 ## License & Commercial Terms
 
 ### License

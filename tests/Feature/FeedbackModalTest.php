@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Auth\GenericUser;
 use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Http\Request;
 use InternetGuru\LaravelFeedback\Livewire\Feedback;
@@ -98,8 +99,37 @@ class FeedbackModalTest extends TestCase
     {
         foreach (['contact-form', 'inquiry-form'] as $id) {
             Livewire::test(Feedback::class, ['id' => $id, 'email' => 'support@example.com', 'name' => 'Support', 'fields' => [['name' => 'email']]])
-                ->assertSeeHtml('id="' . $id . '-0"')
+                ->assertSeeHtml('id="'.$id.'-0"')
                 ->assertDontSeeHtml('id="formData.0"');
         }
+    }
+
+    public function test_the_submit_button_reads_submit_to_admins_only_for_an_admin()
+    {
+        $params = self::PARAMS + ['submit' => 'Ask us'];
+        $label = fn () => Livewire::test(Feedback::class, $params)->viewData('submitLabel');
+
+        $this->assertSame('Ask us', $label());
+
+        $this->actingAs(new GenericUser(['id' => 1]));
+        $this->assertSame('Ask us', $label());
+
+        $this->actingAs($this->userWithAdminFlag(false));
+        $this->assertSame('Ask us', $label());
+
+        $this->actingAs($this->userWithAdminFlag(true));
+        $this->assertSame(__('ig-feedback::layouts.submit-admin'), $label());
+        Livewire::test(Feedback::class, $params)->assertSee(__('ig-feedback::layouts.submit-admin'));
+    }
+
+    private function userWithAdminFlag(bool $isAdmin): GenericUser
+    {
+        return new class(['id' => 2, 'admin' => $isAdmin]) extends GenericUser
+        {
+            public function isAdmin(): bool
+            {
+                return $this->attributes['admin'];
+            }
+        };
     }
 }

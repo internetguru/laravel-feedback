@@ -600,10 +600,19 @@ class Feedback extends Component
         $this->closeModal();
     }
 
+    protected function submitLabel(): string
+    {
+        $user = auth()->user();
+
+        return $user && method_exists($user, 'isAdmin') && $user->isAdmin()
+            ? __('ig-feedback::layouts.submit-admin')
+            : (string) $this->submit;
+    }
+
     /** @return View */
     public function render()
     {
-        return view('ig-feedback::livewire.feedback');
+        return view('ig-feedback::livewire.feedback', ['submitLabel' => $this->submitLabel()]);
     }
 
     /**

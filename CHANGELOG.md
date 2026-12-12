@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [8.9.0] - 2026-12-12
+
+_Stable release based on [8.9.0-rc.1]._
+
+## [8.9.0-rc.1] - 2026-12-12
+
+### Changed
+
+- The "Submit to admins" text of the submit button comes from `ig-feedback::layouts.submit-admin`; move an override of `ig-common::layouts.submit-admin` to `lang/vendor/ig-feedback`.
+
+### Fixed
+
+- The form renders for a signed-in user whose model has no `isAdmin()`, such as in an application without laravel-user.
+- A field's internal `attribute`, `fallback` and `key` no longer show up as HTML attributes of its input, where a label with a link broke the markup.
+- An application's `exclude_attributes` adds to the package's list instead of replacing its entries by position.
+
 ## [8.8.0] - 2026-12-01
 
 _Stable release based on [8.8.0-rc.1]._
@@ -655,6 +671,8 @@ _Stable release based on [0.1.0-rc.1]._
 
 - New changelog file.
 
+[8.9.0]: https://github.com/internetguru/laravel-feedback/compare/v8.8.0...v8.9.0
+[8.9.0-rc.1]: https://github.com/internetguru/laravel-feedback/releases/tag/v8.8.0
 [8.8.0]: https://github.com/internetguru/laravel-feedback/compare/v8.7.0...v8.8.0
 [8.8.0-rc.1]: https://github.com/internetguru/laravel-feedback/releases/tag/v8.7.0
 [8.7.0]: https://github.com/internetguru/laravel-feedback/compare/v8.6.0...v8.7.0

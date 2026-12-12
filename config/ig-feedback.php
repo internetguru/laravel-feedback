@@ -75,6 +75,9 @@ return [
         'values',
         'file_validation',
         'default_now',
+        'attribute',
+        'fallback',
+        'key',
     ],
 
     /*
