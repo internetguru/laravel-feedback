@@ -314,6 +314,7 @@ return [
     'exclude_attributes' => ['value_suffix'],
 ];
 ```
+
 ## License & Commercial Terms
 
 ### License
