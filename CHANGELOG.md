@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Works with laravel-common 14.
+
 ## [8.11.0] - 2026-12-20
 
 _Stable release based on [8.11.0-rc.1]._
