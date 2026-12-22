@@ -22,8 +22,8 @@
             {{--
                 Always rendered: the modal is opened client-side, so gating this on `$isOpen`
                 would only add the token after the first submit had already been rejected.
-                The snippet itself fetches the token lazily, on the first interaction with
-                the form, so a closed modal still costs no token on page load.
+                The snippet itself fetches the token when the form is submitted, so a closed
+                modal costs none.
             --}}
             @recaptchaLivewire('feedback_send')
             @foreach($fields as $index => $field)

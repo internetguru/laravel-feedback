@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- When Google's reCAPTCHA is blocked, the form says that the security check could not load. Needs laravel-recaptchav3 1.7.
+
+### Fixed
+
+- A form sent again after a validation error is no longer refused by reCAPTCHA: the token is verified only once the fields are valid.
+
 ## [8.12.0] - 2026-12-20
 
 _Stable release based on [8.12.0-rc.1]._
@@ -701,6 +711,7 @@ _Stable release based on [0.1.0-rc.1]._
 
 - New changelog file.
 
+[Unreleased]: https://github.com/internetguru/laravel-feedback/compare/staging...dev
 [8.12.0]: https://github.com/internetguru/laravel-feedback/compare/v8.11.0...v8.12.0
 [8.12.0-rc.1]: https://github.com/internetguru/laravel-feedback/compare/v8.11.0...staging
 [8.11.0]: https://github.com/internetguru/laravel-feedback/compare/v8.10.0...v8.11.0
