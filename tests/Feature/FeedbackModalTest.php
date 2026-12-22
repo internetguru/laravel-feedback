@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use Illuminate\Auth\GenericUser;
 use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 use InternetGuru\LaravelFeedback\Livewire\Feedback;
 use InternetGuru\LaravelRecaptchaV3\RecaptchaV3;
 use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
@@ -73,6 +74,33 @@ class FeedbackModalTest extends TestCase
         Livewire::test(Feedback::class, self::PARAMS)
             ->assertSet('isOpen', false)
             ->assertSeeHtml("grecaptcha.execute('sitekey', {action: 'feedback_send'})");
+    }
+
+    public function test_the_recaptcha_token_is_not_spent_on_invalid_fields()
+    {
+        $recaptcha = $this->mock(RecaptchaV3::class);
+        $recaptcha->shouldReceive('isEnabled')->andReturn(false);
+        $recaptcha->shouldReceive('livewire')->andReturn('');
+        $recaptcha->shouldNotReceive('verify');
+
+        Livewire::test(Feedback::class, self::PARAMS)->call('send')->assertHasErrors('formData.0');
+    }
+
+    public function test_a_refused_token_sends_nothing()
+    {
+        Notification::fake();
+        $recaptcha = $this->mock(RecaptchaV3::class);
+        $recaptcha->shouldReceive('isEnabled')->andReturn(false);
+        $recaptcha->shouldReceive('livewire')->andReturn('');
+        $recaptcha->shouldReceive('verify')->once()->with('token', null, 'feedback_send')->andReturn(false);
+
+        Livewire::test(Feedback::class, self::PARAMS)
+            ->set('formData.0', 'Hello there')
+            ->set('recaptchaToken', 'token')
+            ->call('send')
+            ->assertDispatched('ig-message', type: 'error', message: __('recaptchav3::messages.failed'));
+
+        Notification::assertNothingSent();
     }
 
     public function test_the_field_definitions_cannot_be_replaced_by_the_client()
