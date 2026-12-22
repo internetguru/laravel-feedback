@@ -507,11 +507,11 @@ class Feedback extends Component
 
         // Google accepts each token once, so a form refused by its fields must not spend it
         try {
-            $this->verifyRecaptcha();
+            $this->verifyRecaptcha('feedback_send');
         } catch (ValidationException $e) {
             $this->dispatch('ig-message',
                 type: 'error',
-                message: __('recaptchav3::messages.failed'),
+                message: $e->getMessage(),
             );
 
             return;

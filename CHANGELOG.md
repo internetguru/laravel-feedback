@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- When Google's reCAPTCHA is blocked, the form says that the security check could not load. Needs laravel-recaptchav3 1.7.
+
 ### Fixed
 
 - A form sent again after a validation error is no longer refused by reCAPTCHA: the token is verified only once the fields are valid.

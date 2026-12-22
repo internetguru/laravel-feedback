@@ -92,10 +92,11 @@ class FeedbackModalTest extends TestCase
         $recaptcha = $this->mock(RecaptchaV3::class);
         $recaptcha->shouldReceive('isEnabled')->andReturn(false);
         $recaptcha->shouldReceive('livewire')->andReturn('');
-        $recaptcha->shouldReceive('verify')->once()->andReturn(false);
+        $recaptcha->shouldReceive('verify')->once()->with('token', null, 'feedback_send')->andReturn(false);
 
         Livewire::test(Feedback::class, self::PARAMS)
             ->set('formData.0', 'Hello there')
+            ->set('recaptchaToken', 'token')
             ->call('send')
             ->assertDispatched('ig-message', type: 'error', message: __('recaptchav3::messages.failed'));
 
