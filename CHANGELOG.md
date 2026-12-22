@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- A form sent again after a validation error is no longer refused by reCAPTCHA: the token is verified only once the fields are valid.
+
 ## [8.12.0] - 2026-12-20
 
 _Stable release based on [8.12.0-rc.1]._

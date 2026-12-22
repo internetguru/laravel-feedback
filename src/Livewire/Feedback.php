@@ -481,17 +481,6 @@ class Feedback extends Component
     /** @return void */
     public function send()
     {
-        try {
-            $this->verifyRecaptcha();
-        } catch (ValidationException $e) {
-            $this->dispatch('ig-message',
-                type: 'error',
-                message: __('recaptchav3::messages.failed'),
-            );
-
-            return;
-        }
-
         // Build validation rules and messages dynamically based on fields
         $rules = [];
         $messages = [];
@@ -515,6 +504,18 @@ class Feedback extends Component
         }
 
         $data = $this->validate($rules, $messages, $attributes);
+
+        // Google accepts each token once, so a form refused by its fields must not spend it
+        try {
+            $this->verifyRecaptcha();
+        } catch (ValidationException $e) {
+            $this->dispatch('ig-message',
+                type: 'error',
+                message: __('recaptchav3::messages.failed'),
+            );
+
+            return;
+        }
 
         // Prepare data for email
         $emailData = [
