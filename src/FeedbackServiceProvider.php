@@ -3,6 +3,7 @@
 namespace InternetGuru\LaravelFeedback;
 
 use Illuminate\Support\ServiceProvider;
+use InternetGuru\LaravelCommon\Support\PrivacyPolicy;
 use InternetGuru\LaravelFeedback\Livewire\Feedback;
 use Livewire\Livewire;
 
@@ -36,6 +37,9 @@ class FeedbackServiceProvider extends ServiceProvider
 
         // Register Livewire component
         Livewire::component('ig-feedback', Feedback::class);
+
+        // The contact-form section of the shared privacy page
+        PrivacyPolicy::register('feedback', 'ig-feedback::privacy.feedback', 40);
 
         // Publish assets
         $this->publishes([

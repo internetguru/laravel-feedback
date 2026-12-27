@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- A contact-form section for laravel-common's composable privacy page: the data a submission collects and that it is e-mailed and logged. Registered when laravel-common is present.
+
 ## [8.13.0] - 2026-12-21
 
 _Stable release based on [8.13.0-rc.1]._
