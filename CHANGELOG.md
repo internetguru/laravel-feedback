@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- A contact-form section for laravel-common's composable privacy page: the data a submission collects and that it is e-mailed and logged. Registered when laravel-common is present.
+
 ## [8.13.0] - 2026-12-21
 
 _Stable release based on [8.13.0-rc.1]._
@@ -715,6 +721,7 @@ _Stable release based on [0.1.0-rc.1]._
 
 - New changelog file.
 
+[Unreleased]: https://github.com/internetguru/laravel-feedback/compare/staging...dev
 [8.13.0]: https://github.com/internetguru/laravel-feedback/compare/v8.12.0...v8.13.0
 [8.13.0-rc.1]: https://github.com/internetguru/laravel-feedback/compare/v8.12.0...staging
 [8.12.0]: https://github.com/internetguru/laravel-feedback/compare/v8.11.0...v8.12.0
