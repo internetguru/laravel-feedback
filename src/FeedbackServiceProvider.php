@@ -38,8 +38,10 @@ class FeedbackServiceProvider extends ServiceProvider
         // Register Livewire component
         Livewire::component('ig-feedback', Feedback::class);
 
-        // The contact-form section of the shared privacy page
-        PrivacyPolicy::register('feedback', 'ig-feedback::privacy.feedback', 40);
+        // The contact-form section of the shared privacy page, where laravel-common provides it
+        if (class_exists(PrivacyPolicy::class)) {
+            PrivacyPolicy::register('feedback', 'ig-feedback::privacy.feedback', 40);
+        }
 
         // Publish assets
         $this->publishes([

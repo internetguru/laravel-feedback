@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [8.14.1] - 2026-12-27
+
+### Security
+
+- Feedback recipient e-mail addresses are no longer sent to the browser in the Livewire component's snapshot; they are held encrypted in the component state and resolved server-side when a message is sent.
+
+### Fixed
+
+- The package no longer fails to boot on laravel-common below 14.12: its privacy-page section registers only where `Support\PrivacyPolicy` is available.
+
 ## [8.14.0] - 2026-12-27
 
 _Stable release based on [8.14.0-rc.1]._
@@ -725,6 +735,7 @@ _Stable release based on [0.1.0-rc.1]._
 
 - New changelog file.
 
+[8.14.1]: https://github.com/internetguru/laravel-feedback/compare/v8.14.0...v8.14.1
 [8.14.0]: https://github.com/internetguru/laravel-feedback/compare/v8.13.0...v8.14.0
 [8.14.0-rc.1]: https://github.com/internetguru/laravel-feedback/compare/v8.13.0...staging
 [8.13.0]: https://github.com/internetguru/laravel-feedback/compare/v8.12.0...v8.13.0

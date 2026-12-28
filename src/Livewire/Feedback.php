@@ -4,6 +4,7 @@ namespace InternetGuru\LaravelFeedback\Livewire;
 
 use App\Models\User;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
@@ -28,16 +29,12 @@ class Feedback extends Component
     #[Locked]
     public string $id;
 
-    /** @var string|array<int|string, string> */
+    /**
+     * The recipient addresses (email => name), encrypted so they never reach the
+     * browser in the component's snapshot. Resolved in mount(), read in send().
+     */
     #[Locked]
-    public string|array $email;
-
-    #[Locked]
-    public string $name;
-
-    /** @var array<string, string> */
-    #[Locked]
-    public array $recipients = [];
+    public string $encryptedRecipients = '';
 
     #[Locked]
     public string $pageUrl = '';
@@ -94,11 +91,11 @@ class Feedback extends Component
         ?string $submit = null,
         ?array $fields = null
     ) {
-        $this->recipients = $this->parseRecipients($email, $name);
+        $recipients = $this->parseRecipients($email, $name);
 
         try {
             Validator::make(
-                data: ['id' => $id, 'recipients' => $this->recipients],
+                data: ['id' => $id, 'recipients' => $recipients],
                 rules: [
                     'id' => 'required|string|regex:/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/',
                     'recipients' => 'required|array|min:1',
@@ -106,15 +103,14 @@ class Feedback extends Component
                 ]
             )->validate();
             Validator::make(
-                data: ['emails' => array_keys($this->recipients)],
+                data: ['emails' => array_keys($recipients)],
                 rules: ['emails.*' => 'required|email:rfc|max:255'],
             )->validate();
         } catch (ValidationException $e) {
             $errors = collect($e->errors())->flatten()->implode(', ');
             throw new InvalidArgumentException('Feedback component error: '.$errors);
         }
-        $this->email = (string) array_key_first($this->recipients);
-        $this->name = $this->recipients[$this->email];
+        $this->encryptedRecipients = Crypt::encryptString(json_encode($recipients, JSON_THROW_ON_ERROR));
         $this->id = $id;
         $this->pageUrl = url()->full();
         $this->subject = $subject ?? config('app.name').' '.$id;
@@ -159,6 +155,24 @@ class Feedback extends Component
         foreach ($emails as $e) {
             $recipients[$e] = $name;
         }
+
+        return $recipients;
+    }
+
+    /**
+     * The decrypted recipient map, kept encrypted in the snapshot so the
+     * addresses never reach the browser.
+     *
+     * @return array<string, string>
+     */
+    protected function recipients(): array
+    {
+        if ($this->encryptedRecipients === '') {
+            return [];
+        }
+
+        /** @var array<string, string> $recipients */
+        $recipients = json_decode(Crypt::decryptString($this->encryptedRecipients), true, 512, JSON_THROW_ON_ERROR);
 
         return $recipients;
     }
@@ -578,7 +592,7 @@ class Feedback extends Component
             ];
         }
 
-        $recipients = $this->recipients;
+        $recipients = $this->recipients();
         $user = auth()->user();
         if ($user !== null && method_exists($user, 'isAdmin') && $user->isAdmin()) {
             $recipients = [__('ig-common::layouts.provider.email') => __('ig-common::layouts.provider.name')];
