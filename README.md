@@ -315,10 +315,6 @@ return [
 ];
 ```
 
-## Considerations
-
-- `composer.json`: the `internetguru/laravel-common` constraint still allows the `^7`–`^13` majors, but the feedback form relies on the shared modal's `$titleTag` (laravel-common 14.6) and the privacy section on `Support\PrivacyPolicy` (14.12, now guarded). Those older majors are almost certainly unusable and untested here; verify each major the package means to support, or drop the ranges it does not. Remove this note once the support matrix is settled.
-
 ## License & Commercial Terms
 
 ### License

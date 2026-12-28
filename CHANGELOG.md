@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The package requires laravel-common 14.12 or newer. The constraint previously also listed the 7–13 majors, but the feedback form and its privacy section cannot run on them.
+
 ## [8.14.1] - 2026-12-27
 
 ### Security
