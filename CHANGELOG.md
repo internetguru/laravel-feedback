@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Internal cleanup only, no change for consumers: the privacy-page section registers unconditionally now that laravel-common 14.12 is required, and the duplicate dev dependencies were removed.
+
 ## [8.14.2] - 2026-12-27
 
 ### Changed
