@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [8.14.2] - 2026-12-27
+
+### Changed
+
+- The package requires laravel-common 14.12 or newer. The constraint previously also listed the 7–13 majors, but the feedback form and its privacy section cannot run on them.
+
 ## [8.14.1] - 2026-12-27
 
 ### Security
@@ -735,6 +741,7 @@ _Stable release based on [0.1.0-rc.1]._
 
 - New changelog file.
 
+[8.14.2]: https://github.com/internetguru/laravel-feedback/compare/v8.14.1...v8.14.2
 [8.14.1]: https://github.com/internetguru/laravel-feedback/compare/v8.14.0...v8.14.1
 [8.14.0]: https://github.com/internetguru/laravel-feedback/compare/v8.13.0...v8.14.0
 [8.14.0-rc.1]: https://github.com/internetguru/laravel-feedback/compare/v8.13.0...staging
