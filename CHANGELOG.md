@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Security
+
+- Feedback recipient e-mail addresses are no longer sent to the browser in the Livewire component's snapshot; they are held encrypted in the component state and resolved server-side when a message is sent.
+
 ## [8.14.0] - 2026-12-27
 
 _Stable release based on [8.14.0-rc.1]._

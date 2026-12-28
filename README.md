@@ -315,6 +315,10 @@ return [
 ];
 ```
 
+## Considerations
+
+- `composer.json`: tighten the `internetguru/laravel-common` constraint. `FeedbackServiceProvider::boot()` calls `PrivacyPolicy::register()` unconditionally, but `Support\PrivacyPolicy` only exists since laravel-common 14.12.0, while the current constraint (`^7 || … || ^14`) also resolves to older versions (e.g. 14.3.0) that lack it, so such apps fatal on boot and the test/analyse bootstrap fails locally. Raise the `^14` bound to `^14.12` and either drop the `^7`–`^13` ranges or guard the `register()` call with `class_exists()`. Remove this note once the constraint is fixed.
+
 ## License & Commercial Terms
 
 ### License
