@@ -317,7 +317,7 @@ return [
 
 ## Considerations
 
-- `composer.json`: tighten the `internetguru/laravel-common` constraint. `FeedbackServiceProvider::boot()` calls `PrivacyPolicy::register()` unconditionally, but `Support\PrivacyPolicy` only exists since laravel-common 14.12.0, while the current constraint (`^7 || … || ^14`) also resolves to older versions (e.g. 14.3.0) that lack it, so such apps fatal on boot and the test/analyse bootstrap fails locally. Raise the `^14` bound to `^14.12` and either drop the `^7`–`^13` ranges or guard the `register()` call with `class_exists()`. Remove this note once the constraint is fixed.
+- `composer.json`: the `internetguru/laravel-common` constraint still allows the `^7`–`^13` majors, but the feedback form relies on the shared modal's `$titleTag` (laravel-common 14.6) and the privacy section on `Support\PrivacyPolicy` (14.12, now guarded). Those older majors are almost certainly unusable and untested here; verify each major the package means to support, or drop the ranges it does not. Remove this note once the support matrix is settled.
 
 ## License & Commercial Terms
 

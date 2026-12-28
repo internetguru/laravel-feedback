@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Feedback recipient e-mail addresses are no longer sent to the browser in the Livewire component's snapshot; they are held encrypted in the component state and resolved server-side when a message is sent.
 
+### Fixed
+
+- The package no longer fails to boot on laravel-common below 14.12: its privacy-page section registers only where `Support\PrivacyPolicy` is available.
+
 ## [8.14.0] - 2026-12-27
 
 _Stable release based on [8.14.0-rc.1]._
