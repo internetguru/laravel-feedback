@@ -251,6 +251,9 @@ day, including those of other Livewire components, so the application has to run
 
 ## Submission behavior
 
+One account, or one address of a guest, can send 5 messages an hour, in all forms together. The limit is the
+`ig-feedback-send` budget of laravel-common's `Throttle`; set another number in `IG_FEEDBACK_SEND_LIMIT`, or `0` for no limit.
+
 By default, the component sends submitted feedback to the configured email address with the specified subject line. You control the form structure by defining fields with validation rules and required flags.
 
 You can listen to Livewire events to extend or replace the default delivery mechanism (for example, calling an API or enqueueing a job). The component renders inline validation errors and success messages.

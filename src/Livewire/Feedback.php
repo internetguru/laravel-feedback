@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use InternetGuru\LaravelCommon\Support\Helpers;
+use InternetGuru\LaravelCommon\Support\Throttle;
 use InternetGuru\LaravelCommon\Traits\SanitizesInput;
 use InternetGuru\LaravelFeedback\Notification\FeedbackNotification;
 use InternetGuru\LaravelFeedback\Support\FileRules;
@@ -631,6 +632,15 @@ class Feedback extends Component
             $this->dispatch('ig-message',
                 type: 'error',
                 message: $e->getMessage(),
+            );
+
+            return;
+        }
+
+        if (config('ig-feedback.send_limit') > 0 && Throttle::exceeded('ig-feedback-send')) {
+            $this->dispatch('ig-message',
+                type: 'error',
+                message: __('ig-common::errors.ratelimit'),
             );
 
             return;
