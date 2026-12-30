@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The package requires Livewire 4.4.13 or newer, which never stores an upload under its original extension.
+
+### Fixed
+
+- An attachment error disappears once another file is uploaded or a file is removed.
+- The message about a failed upload names the field by its label.
+
+### Security
+
+- A form without a file field no longer accepts uploads.
+- Attachments are checked for size, extension and real content before they are stored, not only when the form is sent. An application with its own `file_validation` should add the `extensions` rule to it.
+- One visitor can upload attachments 10 times a minute, and S3 as Livewire's temporary disk is refused.
+- Temporary uploads older than 24 hours are deleted every day by the scheduled command `ig-feedback:prune-uploads`.
+
 ## [8.15.0] - 2026-12-27
 
 _Stable release based on [8.15.0-rc.1]._
@@ -751,6 +769,7 @@ _Stable release based on [0.1.0-rc.1]._
 
 - New changelog file.
 
+[Unreleased]: https://github.com/internetguru/laravel-feedback/compare/staging...dev
 [8.15.0]: https://github.com/internetguru/laravel-feedback/compare/v8.14.2...v8.15.0
 [8.15.0-rc.1]: https://github.com/internetguru/laravel-feedback/compare/v8.14.2...staging
 [8.14.2]: https://github.com/internetguru/laravel-feedback/compare/v8.14.1...v8.14.2
