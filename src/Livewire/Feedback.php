@@ -11,19 +11,26 @@ use Illuminate\Validation\ValidationException;
 use InternetGuru\LaravelCommon\Support\Helpers;
 use InternetGuru\LaravelCommon\Traits\SanitizesInput;
 use InternetGuru\LaravelFeedback\Notification\FeedbackNotification;
+use InternetGuru\LaravelFeedback\Support\FileRules;
 use InternetGuru\LaravelRecaptchaV3\Traits\WithRecaptcha;
 use InvalidArgumentException;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
+use Livewire\Attributes\Renderless;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
+use Livewire\Features\SupportFileUploads\GenerateSignedUploadUrl;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\Features\SupportFileUploads\WithFileUploads;
+use LogicException;
 
 class Feedback extends Component
 {
     use SanitizesInput;
-    use WithFileUploads;
+    use WithFileUploads {
+        _finishUpload as private finishLivewireUpload;
+        _uploadErrored as private failLivewireUpload;
+    }
     use WithRecaptcha;
 
     #[Locked]
@@ -400,7 +407,87 @@ class Feedback extends Component
 
     protected function isFileField(string $fieldName): bool
     {
-        return config("ig-feedback.names.{$fieldName}.type") === 'file';
+        return FileRules::isFileField($fieldName);
+    }
+
+    /**
+     * Replaces Livewire's own step, which lets any form upload any file.
+     *
+     * @param  string  $name
+     * @param  array<int, array<string, mixed>>  $fileInfo
+     * @param  bool  $isMultiple
+     * @return void
+     */
+    #[Renderless]
+    public function _startUpload($name, $fileInfo, $isMultiple)
+    {
+        $field = $this->uploadField($name);
+
+        if (FileUploadConfiguration::isUsingS3()) {
+            throw new LogicException('Feedback attachments cannot be checked on S3; set livewire.temporary_file_upload.disk to a local disk.');
+        }
+
+        $url = (new GenerateSignedUploadUrl)->signedRoute(
+            'ig-feedback.upload',
+            now()->addMinutes(FileUploadConfiguration::maxUploadTime()),
+            ['field' => $field['name'], 'messages' => $field['error'] ?? []],
+        );
+
+        $this->dispatch('upload:generatedSignedUrl', name: $name, url: $url)->self();
+    }
+
+    /**
+     * @param  string  $name
+     * @param  array<int, string>  $tmpPath
+     * @param  bool  $isMultiple
+     * @param  bool  $append
+     * @return void
+     */
+    public function _finishUpload($name, $tmpPath, $isMultiple, $append = true)
+    {
+        $this->uploadField($name);
+
+        $this->finishLivewireUpload($name, $tmpPath, $isMultiple, $append);
+    }
+
+    /**
+     * Livewire replaces the word "files" in the messages too, not only in their keys.
+     *
+     * @param  string  $name
+     * @param  string|null  $errorsInJson
+     * @param  bool  $isMultiple
+     * @return void
+     */
+    public function _uploadErrored($name, $errorsInJson, $isMultiple)
+    {
+        $this->uploadField($name);
+
+        $errors = json_decode($errorsInJson ?? '', true)['errors'] ?? [];
+        if (! is_array($errors) || $errors === []) {
+            $this->failLivewireUpload($name, null, $isMultiple);
+
+            return;
+        }
+
+        $this->dispatch('upload:errored', name: $name)->self();
+
+        throw ValidationException::withMessages(
+            collect($errors)->mapWithKeys(fn ($messages, $key) => [preg_replace('/^files/', $name, (string) $key) => $messages])->all()
+        );
+    }
+
+    /**
+     * The file field an upload is meant for; any other target is refused.
+     *
+     * @return array<string, mixed>
+     */
+    private function uploadField(string $name): array
+    {
+        $field = collect($this->fields)->firstWhere('key', $name);
+
+        abort_unless($field !== null && $this->isFileField($field['name'] ?? ''), 403);
+
+        return $field;
     }
 
     /**
@@ -510,7 +597,7 @@ class Feedback extends Component
             $attributes[$field['key']] = $field['attribute'] ?? $field['label'] ?? $fieldName;
             $rules[$field['key']] = $isRequired ? "required|{$validation}" : "nullable|{$validation}";
             if (($config['type'] ?? '') === 'file') {
-                $rules["{$field['key']}.*"] = $config['file_validation'] ?? 'file|max:5120';
+                $rules["{$field['key']}.*"] = FileRules::each($fieldName);
             }
             foreach ($field['error'] ?? [] as $rule => $message) {
                 $messages["{$field['key']}.{$rule}"] = $message;

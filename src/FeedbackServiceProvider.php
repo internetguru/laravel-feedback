@@ -2,8 +2,12 @@
 
 namespace InternetGuru\LaravelFeedback;
 
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use InternetGuru\LaravelCommon\Support\PrivacyPolicy;
+use InternetGuru\LaravelFeedback\Console\PruneUploads;
+use InternetGuru\LaravelFeedback\Http\Controllers\UploadController;
 use InternetGuru\LaravelFeedback\Livewire\Feedback;
 use Livewire\Livewire;
 
@@ -34,6 +38,16 @@ class FeedbackServiceProvider extends ServiceProvider
 
         // Load views
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'ig-feedback');
+
+        // The throttle has a counter of its own, or other throttled routes would use up the limit
+        Route::post('ig-feedback/upload', UploadController::class)
+            ->middleware(['web', 'throttle:10,1,ig-feedback-upload'])
+            ->name('ig-feedback.upload');
+
+        $this->commands([PruneUploads::class]);
+        $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
+            $schedule->command(PruneUploads::class)->daily();
+        });
 
         // Register Livewire component
         Livewire::component('ig-feedback', Feedback::class);
