@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - The package requires Livewire 4.4.13 or newer, which never stores an upload under its original extension.
 
+### Fixed
+
+- An attachment error disappears once another file is uploaded or a file is removed.
+- The message about a failed upload names the field by its label.
+
 ### Security
 
 - A form without a file field no longer accepts uploads.

@@ -29,7 +29,6 @@ class Feedback extends Component
     use SanitizesInput;
     use WithFileUploads {
         _finishUpload as private finishLivewireUpload;
-        _uploadErrored as private failLivewireUpload;
     }
     use WithRecaptcha;
 
@@ -430,7 +429,7 @@ class Feedback extends Component
         $url = (new GenerateSignedUploadUrl)->signedRoute(
             'ig-feedback.upload',
             now()->addMinutes(FileUploadConfiguration::maxUploadTime()),
-            ['field' => $field['name'], 'messages' => $field['error'] ?? []],
+            ['field' => $field['name'], 'attribute' => $this->fieldAttribute($field), 'messages' => $field['error'] ?? []],
         );
 
         $this->dispatch('upload:generatedSignedUrl', name: $name, url: $url)->self();
@@ -446,12 +445,14 @@ class Feedback extends Component
     public function _finishUpload($name, $tmpPath, $isMultiple, $append = true)
     {
         $this->uploadField($name);
+        $this->clearFieldErrors($name);
 
         $this->finishLivewireUpload($name, $tmpPath, $isMultiple, $append);
     }
 
     /**
-     * Livewire replaces the word "files" in the messages too, not only in their keys.
+     * Livewire replaces the word "files" in the messages too, not only in their keys,
+     * and names the field by its key when the upload fails without a message.
      *
      * @param  string  $name
      * @param  string|null  $errorsInJson
@@ -460,16 +461,15 @@ class Feedback extends Component
      */
     public function _uploadErrored($name, $errorsInJson, $isMultiple)
     {
-        $this->uploadField($name);
+        $field = $this->uploadField($name);
+        $this->dispatch('upload:errored', name: $name)->self();
 
         $errors = json_decode($errorsInJson ?? '', true)['errors'] ?? [];
         if (! is_array($errors) || $errors === []) {
-            $this->failLivewireUpload($name, null, $isMultiple);
-
-            return;
+            throw ValidationException::withMessages([
+                $name => __('validation.uploaded', ['attribute' => $this->fieldAttribute($field)]),
+            ]);
         }
-
-        $this->dispatch('upload:errored', name: $name)->self();
 
         throw ValidationException::withMessages(
             collect($errors)->mapWithKeys(fn ($messages, $key) => [preg_replace('/^files/', $name, (string) $key) => $messages])->all()
@@ -490,6 +490,24 @@ class Feedback extends Component
         return $field;
     }
 
+    /** @param array<string, mixed> $field */
+    private function fieldAttribute(array $field): string
+    {
+        return $field['attribute'] ?? $field['label'] ?? $field['name'] ?? '';
+    }
+
+    /**
+     * Clear the errors of the field and of its individual files.
+     */
+    private function clearFieldErrors(string $key): void
+    {
+        $this->setErrorBag(array_filter(
+            $this->getErrorBag()->messages(),
+            fn (string $errorKey): bool => $errorKey !== $key && ! str_starts_with($errorKey, "{$key}."),
+            ARRAY_FILTER_USE_KEY,
+        ));
+    }
+
     /**
      * Remove a single uploaded file from a file field
      */
@@ -501,7 +519,7 @@ class Feedback extends Component
 
         unset($this->formData[$index][$fileIndex]);
         $this->formData[$index] = array_values($this->formData[$index]);
-        $this->resetErrorBag("formData.{$index}");
+        $this->clearFieldErrors("formData.{$index}");
     }
 
     /**
@@ -594,7 +612,7 @@ class Feedback extends Component
             if (app()->runningUnitTests()) {
                 $validation = $this->withoutDnsCheck($validation);
             }
-            $attributes[$field['key']] = $field['attribute'] ?? $field['label'] ?? $fieldName;
+            $attributes[$field['key']] = $this->fieldAttribute($field);
             $rules[$field['key']] = $isRequired ? "required|{$validation}" : "nullable|{$validation}";
             if (($config['type'] ?? '') === 'file') {
                 $rules["{$field['key']}.*"] = FileRules::each($fieldName);

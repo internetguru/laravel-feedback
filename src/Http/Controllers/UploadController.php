@@ -26,10 +26,12 @@ class UploadController
             $messages["files.{$rule}"] = $message;
         }
 
+        $attribute = (string) $request->query('attribute', $fieldName);
+
         $validated = $request->validate([
             'files' => 'required|'.FileRules::list($fieldName),
             'files.*' => FileRules::each($fieldName),
-        ], $messages);
+        ], $messages, ['files' => $attribute, 'files.*' => $attribute]);
 
         /** @var array<int, UploadedFile> $files */
         $files = $validated['files'];

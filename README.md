@@ -21,7 +21,7 @@ for email logging, footer rendering, and styling.
 
 ## Requirements
 
-PHP 8.4+, Laravel 12 or 13, Livewire 4.4.13 or newer.
+PHP 8.4+, Laravel 13, Livewire 4.4.13 or newer.
 
 ## Installation
 

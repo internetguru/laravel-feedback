@@ -159,6 +159,50 @@ class FeedbackUploadTest extends TestCase
             ->assertJsonValidationErrors(['files.0' => 'Photos only, please.']);
     }
 
+    public function test_a_valid_upload_clears_only_the_errors_of_its_field(): void
+    {
+        $form = $this->form();
+        $url = $this->uploadUrl($form);
+        $refused = $this->upload($url, $this->file('shell.php', '<?php'))->getContent();
+        $paths = $this->upload($url, $this->file('report.pdf', self::PDF))->json('paths');
+
+        $form->call('_uploadErrored', 'formData.1', $refused, true)
+            ->assertHasErrors('formData.1.0')
+            ->call('_finishUpload', 'formData.1', $paths, true)
+            ->assertHasNoErrors();
+
+        $form->call('send')
+            ->assertHasErrors('formData.0')
+            ->call('_finishUpload', 'formData.1', $paths, true)
+            ->assertHasErrors('formData.0');
+    }
+
+    public function test_removing_a_file_clears_the_upload_error(): void
+    {
+        $form = $this->form();
+        $url = $this->uploadUrl($form);
+        $paths = $this->upload($url, $this->file('report.pdf', self::PDF))->json('paths');
+        $refused = $this->upload($url, $this->file('shell.php', '<?php'))->getContent();
+
+        $form->call('_finishUpload', 'formData.1', $paths, true)
+            ->call('_uploadErrored', 'formData.1', $refused, true)
+            ->assertHasErrors('formData.1.0')
+            ->call('removeAttachment', 1, 0)
+            ->assertHasNoErrors();
+    }
+
+    public function test_messages_name_the_field_by_its_label(): void
+    {
+        config(['ig-feedback.names.scan' => ['type' => 'file', 'validation' => 'array', 'file_validation' => 'file|max:1']]);
+        $form = $this->form([['name' => 'message'], ['name' => 'scan', 'label' => 'Your scan']]);
+
+        $this->upload($this->uploadUrl($form), $this->file('scan.pdf', self::PDF.str_repeat(' ', 2048)))
+            ->assertJsonValidationErrors(['files.0' => 'The Your scan field must not be greater than 1 kilobytes.']);
+        $form->call('_uploadErrored', 'formData.1', null, true)
+            ->assertHasErrors('formData.1')
+            ->assertSee('The Your scan failed to upload.');
+    }
+
     public function test_a_form_without_a_file_field_accepts_no_upload(): void
     {
         $fields = [['name' => 'message'], ['name' => 'email']];
