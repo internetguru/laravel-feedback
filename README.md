@@ -21,7 +21,7 @@ for email logging, footer rendering, and styling.
 
 ## Requirements
 
-PHP 8.4+, Laravel 12 or 13, Livewire 3 or 4.
+PHP 8.4+, Laravel 13, Livewire 4.4.13 or newer.
 
 ## Installation
 
@@ -226,22 +226,28 @@ technical feedback form.
 Defaults (configurable under `names.attachments` in `config/ig-feedback.php`):
 
 - at most 3 files (`validation` => `array|max:3`)
-- at most 5 MB per file, JPG, PNG, GIF, WEBP, HEIC or PDF (`file_validation`)
+- at most 5 MB per file, JPG, PNG, GIF, WEBP, HEIC or PDF, by both the extension and the real content (`file_validation`)
 
 ```php
 // config/ig-feedback.php
 'attachments' => [
     'validation' => 'array|max:5',
-    'file_validation' => 'file|mimes:jpg,png,pdf|max:10240',
+    'file_validation' => 'bail|file|max:10240|extensions:jpg,png,pdf|mimes:jpg,png,pdf',
 ],
 ```
 
 Any field with `'type' => 'file'` behaves the same way: `validation` applies to the
-list of files, `file_validation` to each individual file. Selecting files replaces the
-current selection; individual files can be removed with the button next to their name.
+list of files, `file_validation` to each individual file. Selecting more files adds
+them to the current selection; individual files can be removed with the button next to their name.
 
-Files stay in the Livewire temporary upload directory until the queued mail is sent;
-Livewire prunes that directory on its own.
+Files are checked by these rules before they are stored, at the package's own signed address
+(`ig-feedback/upload`, 10 uploads a minute per visitor), and again when the form is sent. A form
+without a file field accepts no upload. Attachments need a local disk for Livewire's temporary
+uploads; S3 is refused, since the browser would send the files there unchecked.
+
+Files stay in the Livewire temporary upload directory until the queued mail is sent. The
+scheduled command `ig-feedback:prune-uploads` deletes temporary files older than 24 hours every
+day, including those of other Livewire components, so the application has to run Laravel's scheduler.
 
 ## Submission behavior
 
