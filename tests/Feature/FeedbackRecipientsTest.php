@@ -79,4 +79,21 @@ class FeedbackRecipientsTest extends TestCase
             }
         );
     }
+
+    public function test_one_sender_has_a_limit_of_messages_an_hour()
+    {
+        Notification::fake();
+        config(['ig-common.throttle.mode' => 'log', 'ig-common.throttle.budgets.ig-feedback-send.limit' => 2]);
+        $send = fn (string $id) => Livewire::test(Feedback::class, ['id' => $id] + self::PARAMS)
+            ->set('formData.0', 'Something is broken.')
+            ->call('send');
+
+        $send('contact-form')->assertDispatched('ig-feedback-sent');
+        $send('another-form')->assertDispatched('ig-feedback-sent');
+        $send('contact-form')->assertNotDispatched('ig-feedback-sent')->assertDispatched('ig-message', type: 'error');
+        Notification::assertCount(2);
+
+        $this->travel(61)->minutes();
+        $send('contact-form')->assertDispatched('ig-feedback-sent');
+    }
 }
