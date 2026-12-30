@@ -45,6 +45,13 @@ class FeedbackServiceProvider extends ServiceProvider
             ->middleware([ValidateSignature::relative(), 'web', 'throttle:10,1,ig-feedback-upload'])
             ->name('ig-feedback.upload');
 
+        // Enforced by itself, as laravel-common's own budgets only log by default; an application may declare it otherwise
+        config(['ig-common.throttle.budgets.ig-feedback-send' => config('ig-common.throttle.budgets.ig-feedback-send') ?? [
+            'limit' => config('ig-feedback.send_limit'),
+            'per' => 3600,
+            'mode' => 'enforce',
+        ]]);
+
         $this->commands([PruneUploads::class]);
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->command(PruneUploads::class)->daily();

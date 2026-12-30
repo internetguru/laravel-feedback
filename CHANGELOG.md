@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- One account, or one address of a guest, can send at most 5 messages an hour (`IG_FEEDBACK_SEND_LIMIT`), so nobody signed in, whom reCAPTCHA does not check, can flood the recipients.
+
+### Changed
+
+- The package requires laravel-common 14.16 or newer.
+
 ## [8.16.0] - 2026-12-29
 
 _Stable release based on [8.16.0-rc.1]._
