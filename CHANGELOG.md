@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [8.17.0] - 2026-12-30
+
+_Stable release based on [8.17.0-rc.1]._
+
 ## [8.17.0-rc.1] - 2026-12-30
 
 ### Security
@@ -783,6 +787,7 @@ _Stable release based on [0.1.0-rc.1]._
 
 - New changelog file.
 
+[8.17.0]: https://github.com/internetguru/laravel-feedback/compare/v8.16.0...v8.17.0
 [8.17.0-rc.1]: https://github.com/internetguru/laravel-feedback/releases/tag/v8.16.0
 [8.16.0]: https://github.com/internetguru/laravel-feedback/compare/v8.15.0...v8.16.0
 [8.16.0-rc.1]: https://github.com/internetguru/laravel-feedback/compare/v8.15.0...staging
