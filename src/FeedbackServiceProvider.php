@@ -3,6 +3,7 @@
 namespace InternetGuru\LaravelFeedback;
 
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Routing\Middleware\ValidateSignature;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use InternetGuru\LaravelCommon\Support\PrivacyPolicy;
@@ -39,9 +40,9 @@ class FeedbackServiceProvider extends ServiceProvider
         // Load views
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'ig-feedback');
 
-        // The throttle has a counter of its own, or other throttled routes would use up the limit
+        // The signature comes first, so that forged requests do not use up the limit; the throttle has a counter of its own
         Route::post('ig-feedback/upload', UploadController::class)
-            ->middleware(['web', 'throttle:10,1,ig-feedback-upload'])
+            ->middleware([ValidateSignature::relative(), 'web', 'throttle:10,1,ig-feedback-upload'])
             ->name('ig-feedback.upload');
 
         $this->commands([PruneUploads::class]);

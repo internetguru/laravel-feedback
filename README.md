@@ -237,8 +237,8 @@ Defaults (configurable under `names.attachments` in `config/ig-feedback.php`):
 ```
 
 Any field with `'type' => 'file'` behaves the same way: `validation` applies to the
-list of files, `file_validation` to each individual file. Selecting files replaces the
-current selection; individual files can be removed with the button next to their name.
+list of files, `file_validation` to each individual file. Selecting more files adds
+them to the current selection; individual files can be removed with the button next to their name.
 
 Files are checked by these rules before they are stored, at the package's own signed address
 (`ig-feedback/upload`, 10 uploads a minute per visitor), and again when the form is sent. A form

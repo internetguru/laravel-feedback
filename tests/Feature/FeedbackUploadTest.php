@@ -10,6 +10,7 @@ use Illuminate\Testing\TestResponse;
 use InternetGuru\LaravelFeedback\Livewire\Feedback;
 use InternetGuru\LaravelFeedback\Notification\FeedbackNotification;
 use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 use LogicException;
@@ -170,6 +171,8 @@ class FeedbackUploadTest extends TestCase
     {
         $this->form()->call('_startUpload', 'formData.0', [], true)->assertForbidden();
         $this->form()->call('_startUpload', 'formData', [], true)->assertForbidden();
+        $this->form()->call('_finishUpload', 'formData.0', [], true)->assertForbidden();
+        $this->form()->call('_uploadErrored', 'formData.0', null, true)->assertForbidden();
     }
 
     public function test_the_upload_address_has_to_be_signed(): void
@@ -177,10 +180,10 @@ class FeedbackUploadTest extends TestCase
         $file = $this->file('report.pdf', self::PDF);
         $url = $this->uploadUrl($this->form());
 
-        $this->upload(route('ig-feedback.upload', ['field' => 'attachments']), $file)->assertUnauthorized();
-        $this->upload(str_replace('field=attachments', 'field=message', $url), $file)->assertUnauthorized();
+        $this->upload(route('ig-feedback.upload', ['field' => 'attachments']), $file)->assertForbidden();
+        $this->upload(str_replace('field=attachments', 'field=message', $url), $file)->assertForbidden();
         $this->travel(6)->minutes();
-        $this->upload($url, $file)->assertUnauthorized();
+        $this->upload($url, $file)->assertForbidden();
 
         $this->assertSame([], $this->storedFiles());
     }
@@ -218,5 +221,66 @@ class FeedbackUploadTest extends TestCase
         $event = collect(app(Schedule::class)->events())
             ->first(fn ($event) => str_contains((string) $event->command, 'ig-feedback:prune-uploads'));
         $this->assertSame('0 0 * * *', $event?->expression);
+    }
+
+    public function test_the_visitor_cannot_choose_the_rules_of_another_field(): void
+    {
+        config(['ig-feedback.names.anything' => ['type' => 'file', 'validation' => 'array', 'file_validation' => 'file']]);
+
+        $this->post($this->uploadUrl($this->form()), [
+            'field' => 'anything',
+            'files' => [$this->file('shell.php', "<?php system('id');")],
+        ], ['Accept' => 'application/json'])->assertUnprocessable();
+
+        $this->assertSame([], $this->storedFiles());
+    }
+
+    public function test_requests_without_a_valid_signature_do_not_use_up_the_limit(): void
+    {
+        $url = $this->uploadUrl($this->form());
+
+        foreach (range(1, 11) as $i) {
+            $this->upload(route('ig-feedback.upload'), $this->file('report.pdf', self::PDF))->assertForbidden();
+        }
+
+        $this->upload($url, $this->file('report.pdf', self::PDF))->assertOk();
+    }
+
+    /** @return array<string, array{string, bool}> */
+    public static function storedContents(): array
+    {
+        return [
+            'a script' => ["<?php system('id');", false],
+            'a PDF' => [self::PDF, true],
+        ];
+    }
+
+    #[DataProvider('storedContents')]
+    public function test_the_real_content_is_checked_again_when_the_form_is_sent(string $content, bool $sent): void
+    {
+        Notification::fake();
+        $form = $this->form();
+
+        // In tests Livewire takes the type of a stored file from its metadata, not from its content
+        $this->app->detectEnvironment(fn () => 'production');
+        config(['livewire.temporary_file_upload.disk' => 'local']);
+        Storage::fake('local');
+        $storage = FileUploadConfiguration::storage();
+        $storage->put(FileUploadConfiguration::path('stored.bin'), $content);
+        $storage->put(FileUploadConfiguration::path('stored.bin.json'), (string) json_encode([
+            'name' => 'report.pdf', 'type' => 'application/pdf', 'size' => strlen($content), 'hash' => 'report.pdf',
+        ]));
+
+        $form->call('_finishUpload', 'formData.1', [TemporaryUploadedFile::signPath('stored.bin')], true)
+            ->set('formData.0', 'Something is broken.')
+            ->call('send');
+
+        if ($sent) {
+            $form->assertHasNoErrors();
+            Notification::assertSentOnDemand(FeedbackNotification::class);
+        } else {
+            $form->assertHasErrors(['formData.1.0' => 'mimes']);
+            Notification::assertNothingSent();
+        }
     }
 }

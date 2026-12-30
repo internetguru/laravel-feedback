@@ -17,9 +17,8 @@ class UploadController
 {
     public function __invoke(Request $request): JsonResponse
     {
-        abort_unless($request->hasValidRelativeSignature(), 401);
-
-        $fieldName = $request->string('field')->toString();
+        // From the signed address only, since a value in the request body is the visitor's own
+        $fieldName = (string) $request->query('field');
         abort_unless(FileRules::isFileField($fieldName), 403);
 
         $messages = [];
