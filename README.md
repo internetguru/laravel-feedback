@@ -249,8 +249,8 @@ Files stay in the Livewire temporary upload directory until the queued mail is s
 scheduled command `ig-feedback:prune-uploads` deletes temporary files older than 24 hours every
 day, including those of other Livewire components, so the application has to run Laravel's scheduler.
 
-In laravel-common's safe mode a form shows a note instead of its file fields, refuses uploads and sends no
-files, also from a form opened before; a required file field does not block it.
+In laravel-common's safe mode a form grays out its file fields with the reason in a tooltip, refuses uploads and sends no
+files, also from a form opened before; a required file field does not block it. A file field with an `input_view` of its own has to gray itself out.
 
 ## Submission behavior
 
