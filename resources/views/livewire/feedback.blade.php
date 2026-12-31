@@ -39,10 +39,6 @@
                     {!! "<!-- Field config not found for {$field['name']} -->" !!}
                     @continue
                 @endif
-                @if(\InternetGuru\LaravelCommon\Support\SafeMode::active() && \InternetGuru\LaravelFeedback\Support\FileRules::isFileField($field['name']))
-                    <p data-testid="attachments-paused">@lang('ig-feedback::fields.attachments.paused')</p>
-                    @continue
-                @endif
 
                 <x-dynamic-component
                     :component="$inputView"

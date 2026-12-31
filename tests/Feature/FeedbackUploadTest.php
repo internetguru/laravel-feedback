@@ -100,7 +100,7 @@ class FeedbackUploadTest extends TestCase
     {
         Notification::fake();
         $form = $this->form([['name' => 'message', 'required' => true], ['name' => 'attachments', 'required' => true]])
-            ->assertDontSeeHtml('attachments-paused');
+            ->assertDontSee(__('ig-feedback::fields.attachments.paused'));
         $url = $this->uploadUrl($form);
         $paths = $this->upload($url, $this->file('report.pdf', self::PDF))->assertOk()->json('paths');
         $form->call('_finishUpload', 'formData.1', $paths, true);
@@ -111,7 +111,8 @@ class FeedbackUploadTest extends TestCase
         $form->call('_finishUpload', 'formData.1', $paths, true)->assertHasErrors('formData.1');
 
         $form->set('formData.0', 'Something is broken.')
-            ->assertSeeHtml('attachments-paused')
+            ->assertSeeHtml('data-bs-title="'.__('ig-feedback::fields.attachments.paused').'"')
+            ->assertDontSee('report.pdf')
             ->call('send')
             ->assertHasNoErrors();
         Notification::assertSentOnDemand(FeedbackNotification::class, fn (FeedbackNotification $notification) => $notification->attachments === []);

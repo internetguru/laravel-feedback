@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- In safe mode file fields stay in place, grayed out, and tell the reason in a tooltip.
+- Require laravel-common `^15.2`.
+
 ## [8.19.0] - 2026-12-30
 
 _Stable release based on [8.19.0-rc.1]._
