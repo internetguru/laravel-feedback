@@ -2,12 +2,14 @@
 
 namespace Tests;
 
+use BladeUI\Icons\BladeIconsServiceProvider;
 use Illuminate\Foundation\Application;
 use InternetGuru\LaravelCommon\CommonServiceProvider;
 use InternetGuru\LaravelFeedback\FeedbackServiceProvider;
 use InternetGuru\LaravelRecaptchaV3\RecaptchaV3ServiceProvider;
 use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as BaseTestCase;
+use OwenVoke\BladeFontAwesome\BladeFontAwesomeServiceProvider;
 
 abstract class TestCase extends BaseTestCase
 {
@@ -22,6 +24,8 @@ abstract class TestCase extends BaseTestCase
             CommonServiceProvider::class,
             RecaptchaV3ServiceProvider::class,
             LivewireServiceProvider::class,
+            BladeIconsServiceProvider::class,
+            BladeFontAwesomeServiceProvider::class,
         ];
     }
 

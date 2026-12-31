@@ -11,8 +11,10 @@
     $key = "formData.{$index}";
     $inputId = $formId ? "{$formId}-{$index}" : $key;
     $config = config("ig-feedback.names." . ($field['name'] ?? ''), []);
+    $pausedHint = \InternetGuru\LaravelCommon\Support\SafeMode::active() ? __('ig-feedback::fields.attachments.paused') : null;
+    // Files uploaded before safe mode are not sent, so they are not listed either
     $files = array_filter(
-        is_array($value) ? $value : [],
+        is_array($value) && ! $pausedHint ? $value : [],
         fn ($file) => $file instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile
     );
     $fileAttributes = array_intersect_key($inputAttributes, array_flip(['accept', 'capture', 'multiple', 'required']));
@@ -22,7 +24,7 @@
 @endphp
 
 <div class="mt-3" wire:key="{{ $key }}-attachments">
-    <label for="{{ $inputId }}" class="form-label">{{ $field['label'] }}</label>
+    <label for="{{ $inputId }}" @class(['form-label', 'text-secondary' => $pausedHint])>{{ $field['label'] }}@if ($pausedHint)@include('ig-common::components.partials.input-tooltip', ['text' => $pausedHint])@endif</label>
 
     <input
         type="file"
@@ -30,6 +32,7 @@
         name="{{ $key }}"
         data-testid="input-{{ $inputId }}"
         wire:model="{{ $key }}"
+        @disabled($pausedHint)
         {{ $attributes->merge($fileAttributes)->merge(['class' => 'form-control' . ($messages ? ' is-invalid' : '')]) }}
     />
 
