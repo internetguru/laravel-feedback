@@ -48,6 +48,7 @@ class FeedbackServiceProvider extends ServiceProvider
         // Enforced even where the application only logs laravel-common's own budgets; an application may declare it otherwise
         config(['ig-common.throttle.budgets.ig-feedback-send' => config('ig-common.throttle.budgets.ig-feedback-send') ?? [
             'limit' => config('ig-feedback.send_limit'),
+            'floor' => 2,
             'per' => 3600,
             'mode' => 'enforce',
         ]]);

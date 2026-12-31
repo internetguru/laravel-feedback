@@ -96,6 +96,27 @@ class FeedbackUploadTest extends TestCase
         );
     }
 
+    public function test_safe_mode_takes_no_files_and_sends_none_uploaded_before(): void
+    {
+        Notification::fake();
+        $form = $this->form([['name' => 'message', 'required' => true], ['name' => 'attachments', 'required' => true]])
+            ->assertDontSeeHtml('attachments-paused');
+        $url = $this->uploadUrl($form);
+        $paths = $this->upload($url, $this->file('report.pdf', self::PDF))->assertOk()->json('paths');
+        $form->call('_finishUpload', 'formData.1', $paths, true);
+        config(['ig-common.safe.enabled' => true]);
+
+        $this->upload($url, $this->file('report.pdf', self::PDF))->assertForbidden();
+        $form->call('_startUpload', 'formData.1', [], true)->assertHasErrors('formData.1');
+        $form->call('_finishUpload', 'formData.1', $paths, true)->assertHasErrors('formData.1');
+
+        $form->set('formData.0', 'Something is broken.')
+            ->assertSeeHtml('attachments-paused')
+            ->call('send')
+            ->assertHasNoErrors();
+        Notification::assertSentOnDemand(FeedbackNotification::class, fn (FeedbackNotification $notification) => $notification->attachments === []);
+    }
+
     /** @return array<string, array{string, string}> */
     public static function refusedFiles(): array
     {

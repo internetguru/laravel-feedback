@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use InternetGuru\LaravelCommon\Support\Helpers;
+use InternetGuru\LaravelCommon\Support\SafeMode;
 use InternetGuru\LaravelCommon\Support\Throttle;
 use InternetGuru\LaravelCommon\Traits\SanitizesInput;
 use InternetGuru\LaravelFeedback\Notification\FeedbackNotification;
@@ -422,6 +423,7 @@ class Feedback extends Component
     public function _startUpload($name, $fileInfo, $isMultiple)
     {
         $field = $this->uploadField($name);
+        $this->refuseUploadInSafeMode($name);
 
         if (FileUploadConfiguration::isUsingS3()) {
             throw new LogicException('Feedback attachments cannot be checked on S3; set livewire.temporary_file_upload.disk to a local disk.');
@@ -446,6 +448,7 @@ class Feedback extends Component
     public function _finishUpload($name, $tmpPath, $isMultiple, $append = true)
     {
         $this->uploadField($name);
+        $this->refuseUploadInSafeMode($name);
         $this->clearFieldErrors($name);
 
         $this->finishLivewireUpload($name, $tmpPath, $isMultiple, $append);
@@ -489,6 +492,13 @@ class Feedback extends Component
         abort_unless($field !== null && $this->isFileField($field['name'] ?? ''), 403);
 
         return $field;
+    }
+
+    private function refuseUploadInSafeMode(string $name): void
+    {
+        if (SafeMode::active()) {
+            throw ValidationException::withMessages([$name => __('ig-feedback::fields.attachments.paused')]);
+        }
     }
 
     /** @param array<string, mixed> $field */
@@ -607,6 +617,10 @@ class Feedback extends Component
         $attributes = [];
         foreach ($this->fields as $index => $field) {
             $fieldName = $field['name'] ?? '';
+            // Without rules its value is not validated, so files uploaded before are not sent and a required one does not block the form
+            if (SafeMode::active() && $this->isFileField($fieldName)) {
+                continue;
+            }
             $isRequired = $field['required'] ?? false;
             $config = config("ig-feedback.names.{$fieldName}", []);
             $validation = $config['validation'] ?? 'string|max:255';

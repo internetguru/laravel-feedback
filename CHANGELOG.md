@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- In laravel-common's safe mode forms take no attachments and allow 2 messages an hour.
+
+### Changed
+
+- One account or guest address can send 3 messages an hour instead of 5 (`IG_FEEDBACK_SEND_LIMIT`).
+- Require laravel-common `^15.1`.
+
 ## [8.18.0] - 2026-12-30
 
 _Stable release based on [8.18.0-rc.1]._
