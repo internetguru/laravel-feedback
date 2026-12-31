@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Added
 
-- In laravel-common's safe mode forms take no attachments and allow 2 messages an hour.
+- In laravel-common's safe mode forms take no attachments and allow 2 messages an hour. The messages are mailed even when an application limits emails to essential ones.
 
 ### Changed
 
