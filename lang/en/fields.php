@@ -23,6 +23,7 @@ return [
     'attachments.max_files' => 'You can attach at most :max files.',
     'attachments.max_size' => 'Each attachment may be at most :max kB.',
     'attachments.mimes' => 'Attachments must be images (JPG, PNG, GIF, WEBP, HEIC) or PDF files.',
+    'attachments.paused' => 'Attachments are paused in safe mode.',
     'attachments.remove' => 'Remove attachment',
     'attachments.uploading' => 'Uploading…',
     'phone.validation' => 'Please enter a valid phone number with 7-15 digits.',

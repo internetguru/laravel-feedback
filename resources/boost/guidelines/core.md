@@ -12,6 +12,7 @@ A Livewire contact or feedback form in a modal, which e-mails each submission (w
   - any other key becomes an HTML attribute of the input
 - For a signed-in user, `email` and `fullname` are prefilled.
 - Attachment limits live in `config/ig-feedback.php` under `names.attachments`: 3 files, 5 MB each, images or PDF by default. Files are checked before they are stored; a custom `file_validation` needs both `extensions` and `mimes`.
+- One account or guest address sends 3 messages an hour. In laravel-common's safe mode it is 2, without attachments.
 - laravel-common's `x-ig::footer` already embeds feedback forms. Don't add a second technical-feedback form to a page that renders the footer.
 - Delivery is a queued mail, so a working queue worker and mail configuration are required. Tests should fake mail or notifications.
 - Views and translations are namespaced `ig-feedback::`, overridden in `resources/views/vendor/ig-feedback` and `lang/vendor/ig-feedback`.
