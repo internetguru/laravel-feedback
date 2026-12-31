@@ -4,9 +4,11 @@ namespace InternetGuru\LaravelFeedback\Notification;
 
 use Illuminate\Mail\Attachment;
 use Illuminate\Notifications\Messages\MailMessage;
+use InternetGuru\LaravelCommon\Contracts\EssentialNotification;
 use InternetGuru\LaravelCommon\Notifications\BaseNotification;
 
-class FeedbackNotification extends BaseNotification
+// Mailed in safe mode too, as the form tells the visitor that the message was sent
+class FeedbackNotification extends BaseNotification implements EssentialNotification
 {
     /**
      * @param  array<int, array<string, mixed>>  $feedback

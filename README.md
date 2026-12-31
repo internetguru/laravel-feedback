@@ -249,10 +249,14 @@ Files stay in the Livewire temporary upload directory until the queued mail is s
 scheduled command `ig-feedback:prune-uploads` deletes temporary files older than 24 hours every
 day, including those of other Livewire components, so the application has to run Laravel's scheduler.
 
+In laravel-common's safe mode a form shows a note instead of its file fields, refuses uploads and sends no
+files, also from a form opened before; a required file field does not block it.
+
 ## Submission behavior
 
-One account, or one address of a guest, can send 5 messages an hour, in all forms together. The limit is the
+One account, or one address of a guest, can send 3 messages an hour, in all forms together. The limit is the
 `ig-feedback-send` budget of laravel-common's `Throttle`; set another number in `IG_FEEDBACK_SEND_LIMIT`, or `0` for no limit.
+Safe mode halves it, rounded up, but not below 2.
 
 By default, the component sends submitted feedback to the configured email address with the specified subject line. You control the form structure by defining fields with validation rules and required flags.
 

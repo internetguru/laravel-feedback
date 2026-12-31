@@ -23,6 +23,7 @@ return [
     'attachments.max_files' => 'Můžete přiložit nejvýše :max souborů.',
     'attachments.max_size' => 'Každá příloha může mít nejvýše :max kB.',
     'attachments.mimes' => 'Přílohy musí být obrázky (JPG, PNG, GIF, WEBP, HEIC) nebo soubory PDF.',
+    'attachments.paused' => 'Přílohy jsou v bezpečném režimu pozastavené.',
     'attachments.remove' => 'Odebrat přílohu',
     'attachments.uploading' => 'Nahrávání…',
     'phone.validation' => 'Zadejte prosím platné telefonní číslo s 7-15 číslicemi.',

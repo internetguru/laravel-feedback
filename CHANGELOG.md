@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [8.19.0] - 2026-12-30
+
+_Stable release based on [8.19.0-rc.1]._
+
+## [8.19.0-rc.1] - 2026-12-30
+
+### Added
+
+- In laravel-common's safe mode forms take no attachments and allow 2 messages an hour. The messages are mailed even when an application limits emails to essential ones.
+
+### Changed
+
+- One account or guest address can send 3 messages an hour instead of 5 (`IG_FEEDBACK_SEND_LIMIT`).
+- Require laravel-common `^15.1`.
+
 ## [8.18.0] - 2026-12-30
 
 _Stable release based on [8.18.0-rc.1]._
@@ -797,6 +812,8 @@ _Stable release based on [0.1.0-rc.1]._
 
 - New changelog file.
 
+[8.19.0]: https://github.com/internetguru/laravel-feedback/compare/v8.18.0...v8.19.0
+[8.19.0-rc.1]: https://github.com/internetguru/laravel-feedback/compare/v8.18.0...staging
 [8.18.0]: https://github.com/internetguru/laravel-feedback/compare/v8.17.0...v8.18.0
 [8.18.0-rc.1]: https://github.com/internetguru/laravel-feedback/compare/v8.17.0...staging
 [8.17.0]: https://github.com/internetguru/laravel-feedback/compare/v8.16.0...v8.17.0

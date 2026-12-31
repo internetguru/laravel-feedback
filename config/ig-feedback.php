@@ -1,8 +1,8 @@
 <?php
 
 return [
-    // Messages one account, or one address of a guest, may send in an hour, in all forms together; 0 for no limit
-    'send_limit' => (int) env('IG_FEEDBACK_SEND_LIMIT', 5),
+    // Messages one account, or one address of a guest, may send in an hour, in all forms together, half of it in safe mode; 0 for no limit
+    'send_limit' => (int) env('IG_FEEDBACK_SEND_LIMIT', 3),
 
     /*
     |--------------------------------------------------------------------------

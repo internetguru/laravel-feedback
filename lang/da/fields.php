@@ -23,6 +23,7 @@ return [
     'attachments.max_files' => 'Du kan højst vedhæfte :max filer.',
     'attachments.max_size' => 'Hver vedhæftet fil må højst fylde :max kB.',
     'attachments.mimes' => 'Vedhæftede filer skal være billeder (JPG, PNG, GIF, WEBP, HEIC) eller PDF-filer.',
+    'attachments.paused' => 'Vedhæftede filer er sat på pause i sikker tilstand.',
     'attachments.remove' => 'Fjern vedhæftet fil',
     'attachments.uploading' => 'Uploader…',
     'phone.validation' => 'Indtast venligst et gyldigt telefonnummer med 7-15 cifre.',

@@ -5,6 +5,7 @@ namespace InternetGuru\LaravelFeedback\Http\Controllers;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use InternetGuru\LaravelCommon\Support\SafeMode;
 use InternetGuru\LaravelFeedback\Support\FileRules;
 use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -17,6 +18,9 @@ class UploadController
 {
     public function __invoke(Request $request): JsonResponse
     {
+        // An address signed before safe mode is still valid
+        abort_if(SafeMode::active(), 403);
+
         // From the signed address only, since a value in the request body is the visitor's own
         $fieldName = (string) $request->query('field');
         abort_unless(FileRules::isFileField($fieldName), 403);
