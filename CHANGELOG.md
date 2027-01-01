@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- While laravel-common blocks emails, a sent form stays filled in and says that the email was not sent.
+- English texts spell "email" without a hyphen.
+- Require laravel-common `^15.5`.
+
 ## [8.20.0] - 2026-12-31
 
 _Stable release based on [8.20.0-rc.1]._
@@ -823,6 +831,7 @@ _Stable release based on [0.1.0-rc.1]._
 
 - New changelog file.
 
+[Unreleased]: https://github.com/internetguru/laravel-feedback/compare/staging...dev
 [8.20.0]: https://github.com/internetguru/laravel-feedback/compare/v8.19.0...v8.20.0
 [8.20.0-rc.1]: https://github.com/internetguru/laravel-feedback/compare/v8.19.0...staging
 [8.19.0]: https://github.com/internetguru/laravel-feedback/compare/v8.18.0...v8.19.0

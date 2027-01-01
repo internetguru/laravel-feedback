@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
-use InternetGuru\LaravelCommon\Support\Helpers;
+use InternetGuru\LaravelCommon\Support\EmailRule;
 use InternetGuru\LaravelCommon\Support\SafeMode;
 use InternetGuru\LaravelCommon\Support\Throttle;
 use InternetGuru\LaravelCommon\Traits\SanitizesInput;
@@ -639,6 +639,13 @@ class Feedback extends Component
 
         $data = $this->validate($rules, $messages, $attributes);
 
+        // The form stays filled in, as nothing would be sent
+        if (EmailRule::isBroken()) {
+            $this->dispatch('ig-message', ...EmailRule::result(''));
+
+            return;
+        }
+
         // Google accepts each token once, so a form refused by its fields must not spend it
         try {
             $this->verifyRecaptcha('feedback_send');
@@ -733,10 +740,7 @@ class Feedback extends Component
 
         // Reset form
         $this->initializeFormData();
-        $this->dispatch('ig-message',
-            type: 'success',
-            message: $this->success.Helpers::getEmailClientLink(),
-        );
+        $this->dispatch('ig-message', ...EmailRule::result((string) $this->success));
 
         $this->dispatch('ig-feedback-sent', id: $this->id, fields: $emailData);
 
