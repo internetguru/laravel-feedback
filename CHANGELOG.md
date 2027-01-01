@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- While laravel-common blocks emails, a sent form stays filled in and says that the email was not sent.
+- English texts spell "email" without a hyphen.
+- Require laravel-common `^15.5`.
+
 ## [8.20.0] - 2026-12-31
 
 _Stable release based on [8.20.0-rc.1]._

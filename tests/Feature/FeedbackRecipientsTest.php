@@ -21,6 +21,21 @@ class FeedbackRecipientsTest extends TestCase
         ],
     ];
 
+    public function test_blocked_emails_keep_the_form_filled_in()
+    {
+        Notification::fake();
+        config(['ig-common.email_rule_in_tests' => true, 'app.env' => 'production', 'mail.default' => 'log']);
+
+        Livewire::test(Feedback::class, self::PARAMS)
+            ->set('formData.0', 'Something is broken.')
+            ->call('send')
+            ->assertSet('formData.0', 'Something is broken.')
+            ->assertNotDispatched('ig-feedback-sent')
+            ->assertDispatched('ig-message', type: 'warning', message: __('ig-common::messages.mail.not_sent'));
+
+        Notification::assertNothingSent();
+    }
+
     public function test_recipient_addresses_are_not_exposed_in_plaintext()
     {
         $component = Livewire::test(Feedback::class, self::PARAMS);
