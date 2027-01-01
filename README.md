@@ -13,7 +13,7 @@ for email logging, footer rendering, and styling.
 - Pre-styled, responsive form
 - Triggederable via #fragment in URL with form ID
 - Attribute-based validation
-- The e-mail field looks its domain up in DNS, except while running tests, so tests do not need the network
+- The email field looks its domain up in DNS, except while running tests, so tests do not need the network
 - reCAPTCHA support (if configured)
 - Inline errors and success messaging
 - Optional file attachments (screenshots, PDFs) sent along with the email

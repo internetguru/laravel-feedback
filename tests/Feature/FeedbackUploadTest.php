@@ -329,7 +329,7 @@ class FeedbackUploadTest extends TestCase
 
         // In tests Livewire takes the type of a stored file from its metadata, not from its content
         $this->app->detectEnvironment(fn () => 'production');
-        config(['livewire.temporary_file_upload.disk' => 'local']);
+        config(['livewire.temporary_file_upload.disk' => 'local', 'mail.default' => 'smtp', 'mail.mailers.smtp.host' => 'smtp.example.com']);
         Storage::fake('local');
         $storage = FileUploadConfiguration::storage();
         $storage->put(FileUploadConfiguration::path('stored.bin'), $content);
