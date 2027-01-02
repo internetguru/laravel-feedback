@@ -332,7 +332,6 @@ return [
 
 ## Considerations
 
-- **Applications: links of the feedback form are buttons.** When updating past 8.21, check every `<x-ig-feedback::link>` without the class `btn`, since styles aimed at `a` no longer reach it. Known: `.link-arrow` in the hero of internetguru-laravel and three links of giftcarder_www (see its `CONSIDERATIONS.md`), whose other links have no underline; `.ig-feedback-link { border-bottom: 0; }` removes it. Remove this item once both are updated.
 - **`tests/Feature/FeedbackUploadTest.php`**: cover the CSRF check, the message shown when the upload limit is reached, a field with a single `error` text and route caching. The 8.16.0 review only checked these by hand, and the upload relies on Livewire internals that a later 4.x may change. Remove this item once the tests exist.
 - **`names.attachments` in `config/ig-feedback.php`**: consider allowing the `jfif` extension, which Chrome on Windows gives to some saved JPEG photos. Since 8.16.0 such files are refused. Add it to both `extensions` and the hint in the error message, then remove this item.
 
