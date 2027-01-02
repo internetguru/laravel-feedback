@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
-## [Unreleased]
+## [8.22.0-rc.1] - 2027-01-01
 
 ### Changed
 
@@ -845,7 +845,7 @@ _Stable release based on [0.1.0-rc.1]._
 
 - New changelog file.
 
-[Unreleased]: https://github.com/internetguru/laravel-feedback/compare/staging...dev
+[8.22.0-rc.1]: https://github.com/internetguru/laravel-feedback/compare/v8.21.0...staging
 [8.21.0]: https://github.com/internetguru/laravel-feedback/compare/v8.20.0...v8.21.0
 [8.21.0-rc.1]: https://github.com/internetguru/laravel-feedback/compare/v8.20.0...staging
 [8.20.0]: https://github.com/internetguru/laravel-feedback/compare/v8.19.0...v8.20.0
