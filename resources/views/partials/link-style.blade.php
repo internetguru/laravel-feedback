@@ -18,10 +18,18 @@
         }
 
         /* laravel-common places the icon of `a.link-ico` only */
-        :where(.ig-feedback-link.link-ico) :where(i, svg, img) {
+        :where(.ig-feedback-link.link-ico:not(.btn)) {
+            position: relative;
+            margin-left: 1.6em;
+        }
+
+        :where(.ig-feedback-link.link-ico:not(.btn)) :where(i, svg, img) {
+            position: absolute;
+            left: -1.6em;
+            top: 50%;
             width: 1.25em;
             max-height: 1.25em;
-            margin-right: 0.35em;
+            transform: translateY(-50%);
         }
     </style>
 @endonce
