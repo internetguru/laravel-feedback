@@ -117,6 +117,8 @@ PHP 8.4+, Laravel 13, Livewire 4.4.13 or newer.
 
 The package provides two components to trigger the feedback form. Both components accept a `form-id` prop that must match the feedback form component ID. The form uses the `x-ig::modal` component from `internetguru/laravel-common`, so its markup is on the page from the start and only hidden: a trigger opens it with plain JavaScript (`window.igModal`) without waiting for Livewire; the open state is synced to the server afterwards. Linking to `#form-id` opens the form on page load, and the `open-ig-feedback` / `close-ig-feedback` Livewire events open and close it from anywhere. You can add any additional HTML attributes (classes, styles, etc.) and they will be passed through to the rendered element. The default element content is "Send Feedback" (translated).
 
+Both render a `<button>` that names the form's modal in `aria-controls`. The link only looks like a link: it has the class `ig-feedback-link`, whose styles come with the form and give way to any class of yours, and none of them apply with the class `btn`. Style it by a class, not as an `a`. Keep its text short: as a button, it wraps as one block rather than with the sentence around it.
+
 **Button trigger**
 
 ```blade
@@ -330,6 +332,7 @@ return [
 
 ## Considerations
 
+- **Applications: links of the feedback form are buttons.** When updating past 8.21, check every `<x-ig-feedback::link>` without the class `btn`, since styles aimed at `a` no longer reach it. Known: `.link-arrow` in the hero of internetguru-laravel and three links of giftcarder_www (see its `CONSIDERATIONS.md`), whose other links have no underline; `.ig-feedback-link { border-bottom: 0; }` removes it. Remove this item once both are updated.
 - **`tests/Feature/FeedbackUploadTest.php`**: cover the CSRF check, the message shown when the upload limit is reached, a field with a single `error` text and route caching. The 8.16.0 review only checked these by hand, and the upload relies on Livewire internals that a later 4.x may change. Remove this item once the tests exist.
 - **`names.attachments` in `config/ig-feedback.php`**: consider allowing the `jfif` extension, which Chrome on Windows gives to some saved JPEG photos. Since 8.16.0 such files are refused. Add it to both `extensions` and the hint in the error message, then remove this item.
 
