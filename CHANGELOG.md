@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The icon of a `<x-ig-feedback::link>` with the class `link-ico` stands as close to its text as in other links.
+
 ## [8.22.0] - 2027-01-01
 
 _Stable release based on [8.22.0-rc.1]._
