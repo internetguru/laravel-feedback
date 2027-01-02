@@ -65,6 +65,21 @@ class FeedbackModalTest extends TestCase
         $button->assertDontSee('Livewire.dispatch', false);
     }
 
+    public function test_triggers_are_buttons_that_name_the_modal_they_open()
+    {
+        foreach (['link', 'button'] as $trigger) {
+            $html = $this->blade("<x-ig-feedback::{$trigger} form-id=\"support-form\" class=\"chev\" />");
+            $html->assertSee('<button', false);
+            $html->assertSee('type="button"', false);
+            $html->assertSee('aria-controls="support-form-modal"', false);
+            $html->assertDontSee('href', false);
+        }
+
+        $this->blade('<x-ig-feedback::link form-id="support-form" class="chev" />')
+            ->assertSee('class="ig-feedback-link chev"', false);
+        Livewire::test(Feedback::class, self::PARAMS)->assertSeeHtml('data-testid="ig-feedback-link-style"');
+    }
+
     public function test_recaptcha_is_rendered_while_the_modal_is_still_closed()
     {
         // The modal is opened client-side, so the token snippet has to be in the markup

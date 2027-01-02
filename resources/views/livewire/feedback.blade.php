@@ -55,4 +55,6 @@
             </x-ig::submit>
         </x-ig::form>
     </x-ig::modal>
+
+    @include('ig-feedback::partials.link-style')
 </div>

@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- `<x-ig-feedback::link>` renders a `<button>` that looks like a link, so it also opens the form with the Space key. Styles and scripts of an application aimed at its `a` tag no longer match; use its class `ig-feedback-link`.
+
+### Fixed
+
+- Closing a form that the address opened gives the focus to the link or button that opens it, with laravel-common 15.10 or newer.
+
 ## [8.21.0] - 2026-12-31
 
 _Stable release based on [8.21.0-rc.1]._
